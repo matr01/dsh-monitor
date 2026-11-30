@@ -1,0 +1,8 @@
+- **Datum:** pondělí 30. listopadu 2026
+- **Základní charakteristiky očekávaného počasí:**
+  - **Teplota:** -5 °C až -1 °C (rozsah pro celý den)
+  - **Oblačnost:** Oblačno až zataženo (100 %)
+  - **Vítr:** Jihovýchodní, rychlost cca 10–20 km/h (nárazy až 41 km/h)
+  - **Srážky:** Srážky se neočekávají (úhrn 0 mm, malá pravděpodobnost občasného slabého sněžení)
+  - **Východ/západ slunce:** Východ 07:34 AM, západ 04:05 PM
+- **Zdroj:** [wttr.in/Vlašim](https://wttr.in/Vlašim)
