@@ -67,16 +67,13 @@ permissions:
   contents: write
 
 env:
-  DSH_HOME: /workspace/.dsh
+  DSH_IMAGE: ghcr.io/smanx/deepseek-harness:devtools-min-0.2.2-rc.3
+  DSH_HOME: ${{ runner.temp }}/dsh-home
 
 jobs:
   run-agents:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-
-    container:
-      image: ghcr.io/smanx/deepseek-harness:devtools-min-0.2.2-rc.3
-      options: --user root
 
     steps:
       - name: Checkout repository
@@ -196,6 +193,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           mkdir -p "$OUTPUT_DIR"
+          trap 'sudo chown -R "$(id -u):$(id -g)" "$DSH_HOME" 2>/dev/null || true' EXIT
           selected_prompts=0
           for prompt_file in "$PROMPT_DIR"/*.md; do
             if [ ! -f "$prompt_file" ]; then
@@ -248,11 +246,19 @@ jobs:
               printf 'Vlastní výstup ulož do kořene repozitáře pod názvem určeným promptem;\n'
               printf 'přesun zajistí workflow.\n'
             )"
-            timeout --signal=TERM --kill-after=15s 30m dsh --profile headless "$prompt_text"
+            docker run --rm --user root --entrypoint "" \
+              -v "$GITHUB_WORKSPACE:/workspace/repo" \
+              -w /workspace/repo \
+              -v "$DSH_HOME:/workspace/.dsh" \
+              -e DSH_HOME=/workspace/.dsh \
+              -e GEMINI_API_KEY \
+              "$DSH_IMAGE" \
+              timeout --signal=TERM --kill-after=15s 30m dsh --profile headless "$prompt_text"
             if [ ! -s "$output_file" ]; then
               echo "::error::Prompt '$prompt_file' nevytvořil neprázdný výstup '$output_file'"
               exit 1
             fi
+            sudo chown "$(id -u):$(id -g)" "$output_file"
             mv "$output_file" "$OUTPUT_DIR/"
           done
           if [ "$selected_prompts" -eq 0 ]; then
