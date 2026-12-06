@@ -1,9 +1,10 @@
 name: Levice – syntéza
 
 on:
-  schedule:
-    - cron: '0 9 * * 2,6'
-      timezone: 'Europe/Prague'
+  # cron-job.org handles scheduling. Uncomment the block below to switch back to GitHub Actions scheduling.
+  # schedule:
+  #   - cron: '9 9 * * 2,6'
+  #     timezone: 'Europe/Prague'
   workflow_dispatch:
 
 permissions:

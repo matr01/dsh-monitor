@@ -2,7 +2,8 @@
 
 DeepSeek Harness pro monitorování informací na internetu.
 
-Agenti jsou spouštěni podle rozvrhu pomocí GitHub Actions (cron). Každý agent je definován
+Plánované běhy agentů spouští [cron-job.org](https://cron-job.org/) přes GitHub Actions.
+Každý agent je definován
 v samostatném prompt souboru ve složce `prompts/<sada>/`. Automatické běhy používají
 sady a fáze podle rozvrhu níže; při ručním spuštění lze vstupem `prompt_set`
 vybrat `default`, `levice` nebo `experimental`. Výsledky sady `default` se ukládají do
@@ -18,20 +19,32 @@ bez volání modelu. Pro nové vygenerování použijte jiný `suffix`.
 
 Každý běh používá jeden model. Společná logika je v reusable workflow
 `run-agents.yml`; každý plánovaný profil má vlastní malý workflow, který ho volá
-s pevnými parametry. Rozvrh používá časovou zónu `Europe/Prague`, včetně
-automatického přechodu mezi zimním a letním časem:
+s pevnými parametry. Hlavní rozvrh se nastavuje ručně v cron-job.org. Časy
+v tabulce jsou časy odeslání požadavku v časové zóně nastavené v cron-job.org,
+nikoli garantované časy zahájení běhu v GitHub Actions:
 
-| Workflow | Dny | Místní čas | Sada | Fáze | Model |
-| --- | --- | --- | --- | --- | --- |
-| `daily-default.yml` | denně | 04:00 | `default` | `all` | `gemini-3.5-flash-lite` |
-| `levice-research.yml` | úterý a sobota | 06:00 | `levice` | `research` | `gemini-3.5-flash-lite` |
-| `levice-synthesis.yml` | úterý a sobota | 09:00 | `levice` | `synthesis` | `gemini-4-hydrogen` |
+| Workflow | Dny | Čas | Cron | Sada | Fáze | Model |
+| --- | --- | --- | --- | --- | --- | --- |
+| `daily-default.yml` | denně | 06:57 | `57 6 * * *` | `default` | `all` | `gemini-3.5-flash-lite` |
+| `levice-research.yml` | úterý a sobota | 07:32 | `32 7 * * 2,6` | `levice` | `research` | `gemini-3.5-flash-lite` |
+| `levice-synthesis.yml` | úterý a sobota | 09:09 | `9 9 * * 2,6` | `levice` | `synthesis` | `gemini-4-hydrogen` |
+
+cron-job.org používáme kvůli přesnějšímu načasování: podle dosavadní zkušenosti
+spouští běhy typicky ve stanovený čas s odchylkou nejvýše v řádu minut,
+zatímco plánované spouštění přes cron GitHub Actions mělo odchylky v řádu
+hodin. Nejde o garantovaný limit zpoždění.
+
+Rozvrh GitHub Actions (`schedule`) je ve všech třech profilech zakomentovaný,
+takže se jako záloha nespouští. Zakomentované crony odpovídají časům v tabulce
+a používají `Europe/Prague`; pro případný návrat ke GitHub cronu je lze
+odkomentovat. Změny rozvrhu v cron-job.org se do repozitáře nepřenášejí
+automaticky; tabulku a zakomentované crony je potřeba aktualizovat ručně.
 
 Plánované workflow lze spustit i ručně bez vstupů se stejným profilem
 (aktuální datum v UTC, bez suffixu).
 
-GitHub může plánované spuštění zpozdit; samotný rozvrh nezaručuje dokončení
-rešerše před syntézou. Syntéza při chybějících nebo prázdných podkladech ihned
+Samotný rozvrh nezaručuje dokončení rešerše před syntézou.
+Syntéza při chybějících nebo prázdných podkladech ihned
 selže ještě před voláním modelu, nečeká ani nespouští rešerši.
 
 Libovolnou kombinaci parametrů lze spustit ručně přes workflow `Run Agents`
@@ -59,9 +72,11 @@ Nemá vlastní spouštěcí workflow.
 Historické výsledky monitoringu levice zůstávají v původních složkách
 `output/<datum>-experimental/`; nové běhy levice je nepoužívají.
 
-Další plánovaný profil přidáte zkopírováním některého z plánovaných workflow
-a úpravou názvu, cronu a hodnot ve `with:`. Volající workflow musí mít
-`permissions: contents: write` a `secrets: inherit`.
+Další plánovaný profil přidáte zkopírováním některého z plánovaných workflow,
+úpravou názvu a hodnot ve `with:` a nastavením nové úlohy v cron-job.org,
+která ho spustí přes `workflow_dispatch`. Upravte také tabulku rozvrhu
+a zakomentovaný cron; `schedule` ponechte zakomentovaný. Volající workflow
+musí mít `permissions: contents: write` a `secrets: inherit`.
 
 ## Struktura
 
