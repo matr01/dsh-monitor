@@ -69,8 +69,8 @@ francouzskou a čínskou jazykovou edici, původní čínské zdroje a podle té
 další místní jazyky.
 Výběr zpráv nemá pevné regionální kvóty.
 Nemá vlastní spouštěcí workflow.
-Historické výsledky monitoringu levice zůstávají v původních složkách
-`output/<datum>-experimental/`; nové běhy levice je nepoužívají.
+Historické výsledky monitoringu levice mají i v archivu v názvu složky
+označení `experimental`; nové běhy levice je nepoužívají.
 
 Další plánovaný profil přidáte zkopírováním některého z plánovaných workflow,
 úpravou názvu a hodnot ve `with:` a nastavením nové úlohy v cron-job.org,
@@ -88,6 +88,11 @@ musí mít `permissions: contents: write` a `secrets: inherit`.
   (reusable i ruční spuštění)
 - `.github/workflows/daily-default.yml`, `levice-research.yml`,
   `levice-synthesis.yml` – plánované profily
+
+Listopadové výstupy jsou ručně přesunuté do [archivu `output/2026-11/`](output/2026-11/).
+Workflow dál ukládá a hledá výsledky přímo pod `output/`, nikoli v archivu.
+Pokud má opakovaný běh nebo pozdější syntéza použít archivované soubory,
+vraťte složku daného běhu přímo pod `output/` ve větvi, ze které workflow spustíte.
 
 ## Vícekrokový monitoring levice
 
