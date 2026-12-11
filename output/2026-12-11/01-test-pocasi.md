@@ -1,0 +1,8 @@
+- datum: pátek 11. prosince 2026
+- základní charakteristiky očekávaného počasí
+  - teplota: rozsah od -0 °C do 4 °C
+  - oblačnost: oblačno až zataženo (97-100 % oblačnosti)
+  - vítr: západní až severozápadní o rychlosti cca 18–24 km/h (v nárazech až 51 km/h)
+  - srážky: občasné sněhové přeháňky nebo mírné sněžení, úhrn srážek cca 1,7 cm sněhu
+  - východ/západ slunce: východ 07:47, západ 16:02
+- zdroj: [wttr.in/Vlašim](https://wttr.in/Vlašim)
