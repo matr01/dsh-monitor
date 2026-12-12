@@ -1,0 +1,8 @@
+- datum: sobota, 12. prosince 2026 (12.12.2026)
+- základní charakteristiky očekávaného počasí:
+  - teplota: -1 °C až 1 °C (průměrná denní teplota -0 °C)
+  - oblačnost: zataženo až oblačno, během odpoledne přechodně polojasno, očekávají se přeháňky slabého sněžení
+  - vítr: západní až severozápadní (W/WNW) o rychlosti cca 20 až 24 km/h (nárazy až 43–46 km/h)
+  - srážky: slabé sněžení / sněhové přeháňky (úhrn srážek cca 0,3 cm sněhu)
+  - východ/západ slunce: východ 07:48, západ 16:02
+- zdroj: [wttr.in/Vlašim](https://wttr.in/Vlašim)
