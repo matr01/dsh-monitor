@@ -1,0 +1,8 @@
+- **Datum:** středa 16. prosince 2026
+- **Základní charakteristiky očekávaného počasí:**
+  - **Teplota:** od 1 °C do 5 °C (rozsah pro celý den)
+  - **Oblačnost:** zataženo, mlhavo (v průběhu dne převážně mlha/opar a vysoká oblačnost 59–100 %)
+  - **Vítr:** jižní až jihovýchodní (SSE/S) o rychlosti cca 3–6 km/h (nárazy do 10 km/h)
+  - **Srážky:** srážky se v průběhu dne nečekají (úhrn 0.0 mm, šance na déšť cca 29–43 %, šance na sněžení cca 19–38 % bez akumulace)
+  - **Východ/západ slunce:** východ 07:51 / západ 04:02 (16:02)
+- **Zdroj:** [wttr.in/Vlašim](https://wttr.in/Vlašim)
