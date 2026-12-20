@@ -1,0 +1,8 @@
+- **Datum:** neděle 20. 12. 2026
+- **Základní charakteristiky očekávaného počasí:**
+  - **Teplota:** rozsah pro celý den 1 °C až 6 °C (min. 1 °C, max. 6 °C)
+  - **Oblačnost:** zataženo až oblačno, ráno místy mlha, odpoledne ojediněle slabé přeháňky či mrholení
+  - **Vítr:** slabý, rychlost přibližně 3 až 17 km/h (směr JZ až JSE, večer přechodně NW)
+  - **Srážky:** očekávají se slabé srážky (odpoledne a večer ojedinělé přeháňky nebo lehká mrholení, úhrn srážek do 0,2 mm)
+  - **Východ/západ slunce:** východ slunce v 07:54, západ slunce v 16:04
+- **Zdroj:** [wttr.in/Vlašim](https://wttr.in/Vlašim)
