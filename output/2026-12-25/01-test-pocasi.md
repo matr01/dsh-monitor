@@ -1,0 +1,8 @@
+- datum: čtvrtek 25. prosince 2026
+- základní charakteristiky očekávaného počasí:
+  - teplota: od +2 °C do +6 °C (rozsah pro celý den)
+  - oblačnost: oblačno až zataženo, ráno/večer místy mlha
+  - vítr: slabý až mírný západní až severozápadní vítr (cca 3 až 14 km/h)
+  - srážky: slabý déšť nebo mrholení (úhrn srážek cca 1 mm)
+  - východ/západ slunce: východ slunce v 07:56, západ slunce v 04:06 (16:06)
+- zdroj: [wttr.in/Vlašim](https://wttr.in/Vlašim)
