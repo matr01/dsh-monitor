@@ -1,0 +1,8 @@
+- **datum**: neděle 27. prosince 2026
+- **základní charakteristiky očekávaného počasí**:
+  - **teplota**: 1 °C až 6 °C (rozsah pro celý den)
+  - **oblačnost**: zpočátku mlhavo a zataženo (oblaka 73–100 %), během dne oblačno až zataženo s občasnými protrháváním
+  - **vítr**: západní až jihozápadní o rychlosti přibližně 7 až 20 km/h (nárazy až 37 km/h)
+  - **srážky**: místy slabý déšť nebo přeháňky během dne, večer přechod v občasné slabé sněžení
+  - **východ/západ slunce**: východ slunce v 07:57, západ slunce ve 04:08
+- **zdroj**: [wttr.in/Vlašim](https://wttr.in/Vlašim)
