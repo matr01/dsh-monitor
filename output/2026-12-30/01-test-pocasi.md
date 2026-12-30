@@ -1,0 +1,8 @@
+- datum: střída 30. prosince 2026 (středa)
+- základní charakteristiky očekávaného počasí:
+  - teplota: rozsah 3 °C až 6 °C (průměrná teplota 4 °C)
+  - oblačnost: zataženo (celodenně převážně silná oblačnost)
+  - vítr: mírný vítr z jihozápadu až jižního směru rychlostí cca 10–18 km/h (nárazy až 37 km/h)
+  - srážky: srážky se pro dnešní den nečekají (úhrn 0 mm, malá pravděpodobnost slabého sněžení či deště)
+  - východ/západ slunce: východ slunce v 07:57, západ slunce ve 16:10
+- zdroj: [wttr.in/Vlašim](https://wttr.in/Vlašim)
