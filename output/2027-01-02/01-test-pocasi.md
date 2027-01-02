@@ -1,0 +1,8 @@
+- **Datum:** sobota 2. ledna 2027
+- **Základní charakteristiky očekávaného počasí:**
+  - **Teplota:** -2 °C až 4 °C (rozsah pro celý den)
+  - **Oblačnost:** Oblačno až zataženo (oblačnost kolem 45–95 %)
+  - **Vítr:** Západní až jihozápadní vítr o rychlosti 10–31 km/h (nárazy až 63 km/h)
+  - **Srážky:** Očekávají se slabé sněhové přeháňky nebo poletující sníh (případně občasné slabé dešťové srážky / déšť se sněhem), celkový úhrn srážek cca 0,1 mm
+  - **Východ/západ slunce:** Východ slunce v 07:57, západ slunce v 16:13
+- **Zdroj:** [wttr.in/Vlašim](https://wttr.in/Vlašim)
